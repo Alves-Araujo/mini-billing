@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { statusLabel } from "@/components/status-badge";
+import { statusLabel } from "@/lib/status";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

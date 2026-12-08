@@ -7,7 +7,8 @@ import { toast } from "sonner";
 import { EmptyState, LoadError, TableSkeleton } from "@/components/data-state";
 import { PageHeader } from "@/components/page-header";
 import { PlanFormDialog } from "@/components/plan-form-dialog";
-import { Pill, StatusBadge, statusLabel } from "@/components/status-badge";
+import { Pill, StatusBadge } from "@/components/status-badge";
+import { statusLabel } from "@/lib/status";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {

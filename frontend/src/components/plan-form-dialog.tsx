@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { statusLabel } from "@/components/status-badge";
+import { statusLabel } from "@/lib/status";
 import { createPlan, updatePlan } from "@/services/api";
 import type { Plan, PlanInput, PlanStatus, PlanType } from "@/types/billing";
 
