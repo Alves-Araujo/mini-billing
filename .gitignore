@@ -1,0 +1,31 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+
+# Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Backend (Java / Maven)
+backend/target/
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+hs_err_pid*
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+coverage/
