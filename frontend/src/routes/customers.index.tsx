@@ -36,7 +36,11 @@ function CustomersPage() {
   const { q = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [formOpen, setFormOpen] = useState(false);
-  const { data: customers, isPending, isError } = useQuery({
+  const {
+    data: customers,
+    isPending,
+    isError,
+  } = useQuery({
     ...customersQuery(q),
     placeholderData: keepPreviousData,
   });

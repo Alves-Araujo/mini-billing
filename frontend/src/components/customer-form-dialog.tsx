@@ -35,7 +35,10 @@ const EMPTY: CustomerInput = {
   status: "ACTIVE",
 };
 
-export function CustomerFormDialog(props: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function CustomerFormDialog(props: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent className="sm:max-w-lg">

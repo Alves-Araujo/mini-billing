@@ -93,13 +93,15 @@ function PlansPage() {
                   <TableCell className="tabular whitespace-nowrap">
                     <span className="block">{formatData(plan.dataAllowanceMb)}</span>
                     <span className="block text-xs text-muted-foreground">
-                      {formatNumber(plan.voiceAllowanceMin)} min · {formatNumber(plan.smsAllowance)} SMS
+                      {formatNumber(plan.voiceAllowanceMin)} min · {formatNumber(plan.smsAllowance)}{" "}
+                      SMS
                     </span>
                   </TableCell>
                   <TableCell className="tabular whitespace-nowrap text-xs text-muted-foreground">
                     <span className="block">{formatRate(plan.dataOverageRatePerMb)}/MB</span>
                     <span className="block">
-                      {formatRate(plan.voiceOverageRatePerMin)}/min · {formatRate(plan.smsOverageRate)}
+                      {formatRate(plan.voiceOverageRatePerMin)}/min ·{" "}
+                      {formatRate(plan.smsOverageRate)}
                       /SMS
                     </span>
                   </TableCell>

@@ -61,7 +61,8 @@ function InvoicesPage() {
     onError: (error) => toast.error(error.message),
   });
 
-  if (invoices.isError) return <LoadError title="Invoices unavailable" message="Please try again." />;
+  if (invoices.isError)
+    return <LoadError title="Invoices unavailable" message="Please try again." />;
 
   const customerName = new Map(customers.data?.map((customer) => [customer.id, customer.name]));
   const filterClass = (active: boolean) =>
@@ -106,7 +107,9 @@ function InvoicesPage() {
           <TableSkeleton rows={8} />
         ) : invoices.data.length === 0 ? (
           <EmptyState
-            message={status ? `No ${statusLabel(status).toLowerCase()} invoices.` : "No invoices yet."}
+            message={
+              status ? `No ${statusLabel(status).toLowerCase()} invoices.` : "No invoices yet."
+            }
           />
         ) : (
           <Table>

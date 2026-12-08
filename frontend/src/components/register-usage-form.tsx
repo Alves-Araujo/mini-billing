@@ -54,7 +54,11 @@ export function RegisterUsageForm(props: { subscriptionId: string; disabled: boo
     <form onSubmit={handleSubmit} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="usage-type">Type</Label>
-        <Select value={type} onValueChange={(value) => setType(value as UsageType)} disabled={props.disabled}>
+        <Select
+          value={type}
+          onValueChange={(value) => setType(value as UsageType)}
+          disabled={props.disabled}
+        >
           <SelectTrigger id="usage-type">
             <SelectValue />
           </SelectTrigger>

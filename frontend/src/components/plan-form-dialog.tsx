@@ -46,7 +46,10 @@ const NUMERIC_FIELDS: { name: NumericField; label: string; step: string }[] = [
   { name: "smsOverageRate", label: "SMS overage (R$/SMS)", step: "0.001" },
 ];
 
-type FormState = { name: string; type: PlanType; status: PlanStatus } & Record<NumericField, string>;
+type FormState = { name: string; type: PlanType; status: PlanStatus } & Record<
+  NumericField,
+  string
+>;
 
 function initialState(plan: Plan | null): FormState {
   return {
@@ -75,7 +78,9 @@ export function PlanFormDialog({ open, onOpenChange, plan }: PlanFormDialogProps
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl">
         {/* Remounting per plan resets the fields each time the dialog opens. */}
-        {open ? <PlanForm key={plan?.id ?? "new"} plan={plan} onDone={() => onOpenChange(false)} /> : null}
+        {open ? (
+          <PlanForm key={plan?.id ?? "new"} plan={plan} onDone={() => onOpenChange(false)} />
+        ) : null}
       </DialogContent>
     </Dialog>
   );
@@ -136,7 +141,10 @@ function PlanForm({ plan, onDone }: { plan: Plan | null; onDone: () => void }) {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="plan-type">Type</Label>
-          <Select value={form.type} onValueChange={(value) => setForm({ ...form, type: value as PlanType })}>
+          <Select
+            value={form.type}
+            onValueChange={(value) => setForm({ ...form, type: value as PlanType })}
+          >
             <SelectTrigger id="plan-type">
               <SelectValue />
             </SelectTrigger>

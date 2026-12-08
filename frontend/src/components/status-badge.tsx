@@ -34,7 +34,15 @@ export function statusLabel(status: string): string {
   return STATUS[status]?.label ?? status;
 }
 
-export function Pill({ tone = "neutral", className, children }: { tone?: Tone; className?: string; children: React.ReactNode }) {
+export function Pill({
+  tone = "neutral",
+  className,
+  children,
+}: {
+  tone?: Tone;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
     <span
       className={cn(

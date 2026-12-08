@@ -322,15 +322,80 @@ function createSeed(): Db {
   ];
 
   const subscriptions: Subscription[] = [
-    { id: "sub-001", customerId: "cus-001", planId: "pln-002", startDate: "2025-03-10", billingDay: 10, status: "ACTIVE" },
-    { id: "sub-002", customerId: "cus-002", planId: "pln-001", startDate: "2025-08-02", billingDay: 2, status: "ACTIVE", prepaidBalance: 42.5 },
-    { id: "sub-003", customerId: "cus-003", planId: "pln-004", startDate: "2024-11-05", billingDay: 5, status: "ACTIVE" },
-    { id: "sub-004", customerId: "cus-003", planId: "pln-004", startDate: "2025-02-05", billingDay: 5, status: "ACTIVE" },
-    { id: "sub-005", customerId: "cus-004", planId: "pln-003", startDate: "2025-06-15", billingDay: 15, status: "ACTIVE" },
-    { id: "sub-006", customerId: "cus-005", planId: "pln-001", startDate: "2026-01-20", billingDay: 20, status: "ACTIVE", prepaidBalance: 8.2 },
-    { id: "sub-007", customerId: "cus-006", planId: "pln-004", startDate: "2025-04-20", billingDay: 20, status: "ACTIVE" },
-    { id: "sub-008", customerId: "cus-007", planId: "pln-002", startDate: "2025-09-25", billingDay: 25, status: "ACTIVE" },
-    { id: "sub-009", customerId: "cus-008", planId: "pln-002", startDate: "2025-01-08", billingDay: 8, status: "CANCELLED" },
+    {
+      id: "sub-001",
+      customerId: "cus-001",
+      planId: "pln-002",
+      startDate: "2025-03-10",
+      billingDay: 10,
+      status: "ACTIVE",
+    },
+    {
+      id: "sub-002",
+      customerId: "cus-002",
+      planId: "pln-001",
+      startDate: "2025-08-02",
+      billingDay: 2,
+      status: "ACTIVE",
+      prepaidBalance: 42.5,
+    },
+    {
+      id: "sub-003",
+      customerId: "cus-003",
+      planId: "pln-004",
+      startDate: "2024-11-05",
+      billingDay: 5,
+      status: "ACTIVE",
+    },
+    {
+      id: "sub-004",
+      customerId: "cus-003",
+      planId: "pln-004",
+      startDate: "2025-02-05",
+      billingDay: 5,
+      status: "ACTIVE",
+    },
+    {
+      id: "sub-005",
+      customerId: "cus-004",
+      planId: "pln-003",
+      startDate: "2025-06-15",
+      billingDay: 15,
+      status: "ACTIVE",
+    },
+    {
+      id: "sub-006",
+      customerId: "cus-005",
+      planId: "pln-001",
+      startDate: "2026-01-20",
+      billingDay: 20,
+      status: "ACTIVE",
+      prepaidBalance: 8.2,
+    },
+    {
+      id: "sub-007",
+      customerId: "cus-006",
+      planId: "pln-004",
+      startDate: "2025-04-20",
+      billingDay: 20,
+      status: "ACTIVE",
+    },
+    {
+      id: "sub-008",
+      customerId: "cus-007",
+      planId: "pln-002",
+      startDate: "2025-09-25",
+      billingDay: 25,
+      status: "ACTIVE",
+    },
+    {
+      id: "sub-009",
+      customerId: "cus-008",
+      planId: "pln-002",
+      startDate: "2025-01-08",
+      billingDay: 8,
+      status: "CANCELLED",
+    },
   ];
 
   const state: Db = {
@@ -368,7 +433,13 @@ function createSeed(): Db {
       const partial = cycle === SEED_OPEN_CYCLE;
       if (partial && subscription.status === "CANCELLED") continue;
 
-      const drafts: { type: UsageType; quantity: number; day: number; hour: number; minute: number }[] = [];
+      const drafts: {
+        type: UsageType;
+        quantity: number;
+        day: number;
+        hour: number;
+        minute: number;
+      }[] = [];
       for (const type of ["DATA", "VOICE", "SMS"] as const) {
         let factor = profile * typeShare[type] * (0.94 + random() * 0.12);
         // A roaming spike that later shows up as a billing anomaly.
@@ -376,7 +447,15 @@ function createSeed(): Db {
         if (partial) factor *= 0.28;
 
         const total = allowanceFor(plan, type) * factor;
-        const count = partial ? (type === "DATA" ? 2 : 1) : type === "DATA" ? 4 : type === "VOICE" ? 3 : 2;
+        const count = partial
+          ? type === "DATA"
+            ? 2
+            : 1
+          : type === "DATA"
+            ? 4
+            : type === "VOICE"
+              ? 3
+              : 2;
         const weights = Array.from({ length: count }, () => 0.6 + random());
         const weightSum = weights.reduce((sum, w) => sum + w, 0);
         for (const weight of weights) {

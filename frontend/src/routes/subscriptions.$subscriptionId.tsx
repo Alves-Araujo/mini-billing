@@ -123,14 +123,18 @@ function SubscriptionDetailPage() {
             <StatusBadge status={subscription.data.status} />
             <StatusBadge status={plan.type} dot={false} />
             <span>
-              {customer.data?.name ?? "…"} · <span className="font-mono">{subscription.data.id}</span>{" "}
-              · billing day {subscription.data.billingDay}
+              {customer.data?.name ?? "…"} ·{" "}
+              <span className="font-mono">{subscription.data.id}</span> · billing day{" "}
+              {subscription.data.billingDay}
             </span>
           </span>
         }
         back={{
           label: customer.data?.name ?? "Customer",
-          link: { to: "/customers/$customerId", params: { customerId: subscription.data.customerId } },
+          link: {
+            to: "/customers/$customerId",
+            params: { customerId: subscription.data.customerId },
+          },
         }}
       />
 

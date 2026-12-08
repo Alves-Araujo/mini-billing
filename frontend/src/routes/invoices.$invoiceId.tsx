@@ -103,7 +103,9 @@ function InvoiceDetailPage() {
               {data.items.map((item) => (
                 <TableRow key={item.description}>
                   <TableCell className="pl-6">{item.description}</TableCell>
-                  <TableCell className="tabular pr-6 text-right">{formatBRL(item.amount)}</TableCell>
+                  <TableCell className="tabular pr-6 text-right">
+                    {formatBRL(item.amount)}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

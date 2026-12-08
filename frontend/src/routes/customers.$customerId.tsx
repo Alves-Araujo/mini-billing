@@ -116,7 +116,9 @@ function CustomerDetailPage() {
                         {subscription.id}
                       </span>
                     </TableCell>
-                    <TableCell>{plan ? <StatusBadge status={plan.type} dot={false} /> : "—"}</TableCell>
+                    <TableCell>
+                      {plan ? <StatusBadge status={plan.type} dot={false} /> : "—"}
+                    </TableCell>
                     <TableCell>{formatDate(subscription.startDate)}</TableCell>
                     <TableCell className="tabular">Day {subscription.billingDay}</TableCell>
                     <TableCell className="tabular text-right">
