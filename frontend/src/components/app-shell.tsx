@@ -20,7 +20,12 @@ import {
 
 const NAV = [
   { title: "Dashboard", to: "/", icon: LayoutDashboard, match: (path: string) => path === "/" },
-  { title: "Plans", to: "/plans", icon: Layers, match: (path: string) => path.startsWith("/plans") },
+  {
+    title: "Plans",
+    to: "/plans",
+    icon: Layers,
+    match: (path: string) => path.startsWith("/plans"),
+  },
   {
     title: "Customers",
     to: "/customers",
@@ -100,9 +105,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-md">
             <SidebarTrigger />
             <span className="h-4 w-px bg-border" />
-            <span className="text-sm text-muted-foreground">{current?.title ?? "Mini-Billing"}</span>
+            <span className="text-sm text-muted-foreground">
+              {current?.title ?? "Mini-Billing"}
+            </span>
           </header>
-          <main key={pathname} className="animate-page-in mx-auto w-full max-w-7xl flex-1 p-6 md:p-10">
+          <main
+            key={pathname}
+            className="animate-page-in mx-auto w-full max-w-7xl flex-1 p-6 md:p-10"
+          >
             {children}
           </main>
         </SidebarInset>

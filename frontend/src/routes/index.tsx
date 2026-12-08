@@ -60,7 +60,9 @@ function StatCard(props: {
           </p>
           <p className="mt-2 text-xs text-muted-foreground">{props.hint}</p>
         </div>
-        <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${toneClass}`}>
+        <span
+          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${toneClass}`}
+        >
           <props.icon className="size-5" />
         </span>
       </CardContent>
@@ -78,10 +80,7 @@ function Dashboard() {
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        description={`Billing overview for the ${cycleLabel} cycle.`}
-      />
+      <PageHeader title="Dashboard" description={`Billing overview for the ${cycleLabel} cycle.`} />
 
       <div className="grid gap-5 md:grid-cols-3">
         <StatCard
@@ -149,7 +148,12 @@ function Dashboard() {
                       />
                     }
                   />
-                  <Bar dataKey="revenue" fill="var(--color-revenue)" radius={[0, 6, 6, 0]} maxBarSize={36} />
+                  <Bar
+                    dataKey="revenue"
+                    fill="var(--color-revenue)"
+                    radius={[0, 6, 6, 0]}
+                    maxBarSize={36}
+                  />
                 </BarChart>
               </ChartContainer>
             )}
@@ -185,7 +189,9 @@ function Dashboard() {
                         {row.customerName}
                       </Link>
                     </TableCell>
-                    <TableCell className="tabular text-right">{formatData(row.dataUsedMb)}</TableCell>
+                    <TableCell className="tabular text-right">
+                      {formatData(row.dataUsedMb)}
+                    </TableCell>
                     <TableCell className="tabular text-right">
                       {formatNumber(row.voiceUsedMin)} min
                     </TableCell>

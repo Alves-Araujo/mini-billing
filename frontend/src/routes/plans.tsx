@@ -7,7 +7,8 @@ import { toast } from "sonner";
 import { EmptyState, LoadError, TableSkeleton } from "@/components/data-state";
 import { PageHeader } from "@/components/page-header";
 import { PlanFormDialog } from "@/components/plan-form-dialog";
-import { Pill, StatusBadge, statusLabel } from "@/components/status-badge";
+import { Pill, StatusBadge } from "@/components/status-badge";
+import { statusLabel } from "@/lib/status";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -93,13 +94,15 @@ function PlansPage() {
                   <TableCell className="tabular whitespace-nowrap">
                     <span className="block">{formatData(plan.dataAllowanceMb)}</span>
                     <span className="block text-xs text-muted-foreground">
-                      {formatNumber(plan.voiceAllowanceMin)} min · {formatNumber(plan.smsAllowance)} SMS
+                      {formatNumber(plan.voiceAllowanceMin)} min · {formatNumber(plan.smsAllowance)}{" "}
+                      SMS
                     </span>
                   </TableCell>
                   <TableCell className="tabular whitespace-nowrap text-xs text-muted-foreground">
                     <span className="block">{formatRate(plan.dataOverageRatePerMb)}/MB</span>
                     <span className="block">
-                      {formatRate(plan.voiceOverageRatePerMin)}/min · {formatRate(plan.smsOverageRate)}
+                      {formatRate(plan.voiceOverageRatePerMin)}/min ·{" "}
+                      {formatRate(plan.smsOverageRate)}
                       /SMS
                     </span>
                   </TableCell>

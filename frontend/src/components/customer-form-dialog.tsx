@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { statusLabel } from "@/components/status-badge";
+import { statusLabel } from "@/lib/status";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -35,7 +35,10 @@ const EMPTY: CustomerInput = {
   status: "ACTIVE",
 };
 
-export function CustomerFormDialog(props: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function CustomerFormDialog(props: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent className="sm:max-w-lg">

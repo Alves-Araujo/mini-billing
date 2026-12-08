@@ -28,7 +28,9 @@ export function PageHeader({ title, description, actions, back }: PageHeaderProp
             <div className="mt-1.5 text-sm text-muted-foreground">{description}</div>
           ) : null}
         </div>
-        {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? (
+          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+        ) : null}
       </div>
     </div>
   );

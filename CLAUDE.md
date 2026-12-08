@@ -93,8 +93,8 @@ especificação das regras: porte essas regras para testes JUnit no backend.
 - README com seções **"AI usage"** (modelos, prompts reais, o que foi aceito/ajustado/descartado, o que foi feito à mão) e **"Refactorings"** (smell → refactoring → por quê → link do PR).
 
 ## Roadmap
-- [ ] 0. Monorepo: `git init`, `.gitignore` raiz, README inicial, primeiro commit, repositório no GitHub
-- [ ] 1. Frontend: corrigir lint (`bun run format`), renomear pacote para `mini-billing-frontend`
+- [x] 0. Monorepo: `git init`, `.gitignore` raiz, README inicial, primeiro commit, repositório no GitHub
+- [x] 1. Frontend: corrigir lint (`bun run format`), renomear pacote para `mini-billing-frontend`
 - [ ] 2. Backend base: Spring Initializr (Java 21, Maven), Docker Compose só com Postgres, Flyway V1, `/actuator/health`
 - [ ] 3. Plans + Customers (CRUD, versionamento de plano, validação, Problem Details) com testes
 - [ ] 4. Subscriptions + usage + rating + saldo pré-pago (TDD, concorrência)
